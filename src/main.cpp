@@ -17,6 +17,7 @@ time_t timestamp = time(&timestamp);
 struct tm datetime = *localtime(&timestamp);
 
 void generate_answer(std::string answer);
+void clear_terminal();
 
 int main() {
   std::string year = std::to_string(1900 + datetime.tm_year);
@@ -55,7 +56,7 @@ int main() {
     response += buf;
   }
   pclose(fp);
-  system("clear");
+  clear_terminal();
 
   int open_brace_pos = response.find("{");
   std::string json_text = response.substr(open_brace_pos);
@@ -72,7 +73,7 @@ void generate_answer(std::string answer) {
 
   for (int i = 0; i < 5; i++) {
     for (char c = 'a'; c <= 'z'; ++c) {
-      system("clear");
+      clear_terminal();
       if (!flashed) {
         std::cout << COLOR_RED << "CRACKING WORD" << RESET_COLOR << std::endl;
       } else {
@@ -83,7 +84,7 @@ void generate_answer(std::string answer) {
       std::cout << COLOR_RED << c << RESET_COLOR << std::flush;
       std::this_thread::sleep_for(std::chrono::milliseconds(50));
       if (c == answer[i]) {
-        system("clear");
+        clear_terminal();
         current_chars += c;
         break;
       }
@@ -91,4 +92,12 @@ void generate_answer(std::string answer) {
   }
   std::cout << COLOR_GREEN << "CRACKED\n" << RESET_COLOR;
   std::cout << current_chars << "\n\n";
+}
+
+void clear_terminal() {
+#ifdef _WIN32
+  std::system("cls");
+#else
+  std::system("clear");
+#endif
 }
