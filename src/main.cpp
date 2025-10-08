@@ -41,11 +41,10 @@ int main() {
   std::string api_call_str =
       std::format("curl https://www.nytimes.com/svc/wordle/v2/{}-{}-{}.json",
                   year, month, day);
-  const char *api_call = api_call_str.c_str();
 
   std::string response{};
 
-  FILE *fp = popen(api_call, "r");
+  FILE *fp = popen(api_call_str.c_str(), "r");
   if (fp == nullptr) {
     std::cerr << "Failed to run curl\n";
     exit(EXIT_FAILURE);
