@@ -69,6 +69,7 @@ int main() {
 
 void generate_answer(std::string answer) {
   std::string current_chars{};
+  int counter{};
   bool flashed{};
 
   for (int i = 0; i < 5; i++) {
@@ -79,7 +80,10 @@ void generate_answer(std::string answer) {
       } else {
         std::cout << std::endl;
       }
-      flashed = !flashed;
+      counter++;
+      if (counter % 10 == 0) {
+        flashed = !flashed;
+      }
       std::cout << COLOR_GREEN << current_chars << RESET_COLOR << std::flush;
       std::cout << COLOR_RED << c << RESET_COLOR << std::flush;
       std::this_thread::sleep_for(std::chrono::milliseconds(50));
