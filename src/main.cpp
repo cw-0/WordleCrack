@@ -1,0 +1,94 @@
+#include "json.hpp"
+#include <chrono>
+#include <cstdio>
+#include <cstdlib>
+#include <ctime>
+#include <format>
+#include <iostream>
+#include <thread>
+
+constexpr const char *COLOR_GREEN = "\033[32m";
+constexpr const char *COLOR_RED = "\033[31m";
+constexpr const char *RESET_COLOR = "\033[0m";
+
+using json = nlohmann::json;
+
+time_t timestamp = time(&timestamp);
+struct tm datetime = *localtime(&timestamp);
+
+void generate_answer(std::string answer);
+
+int main() {
+  std::string year = std::to_string(1900 + datetime.tm_year);
+  std::string month = std::to_string(1 + datetime.tm_mon);
+  std::string day = std::to_string(datetime.tm_mday);
+
+  if (month.length() < 2) {
+    month += "0";
+    char tmp = month[0];
+    month[0] = month[1];
+    month[1] = tmp;
+  }
+
+  if (day.length() < 2) {
+    day += "0";
+    char tmp = day[0];
+    day[0] = day[1];
+    day[1] = tmp;
+  }
+
+  std::string api_call_str =
+      std::format("curl https://www.nytimes.com/svc/wordle/v2/{}-{}-{}.json",
+                  year, month, day);
+  const char *api_call = api_call_str.c_str();
+
+  std::string response{};
+
+  FILE *fp = popen(api_call, "r");
+  if (fp == nullptr) {
+    std::cerr << "Failed to run curl\n";
+    exit(EXIT_FAILURE);
+  }
+
+  char buf[1024];
+  while (fgets(buf, 1024, fp)) {
+    response += buf;
+  }
+  pclose(fp);
+  system("clear");
+
+  int open_brace_pos = response.find("{");
+  std::string json_text = response.substr(open_brace_pos);
+  json data = json::parse(json_text);
+  std::string answer = data["solution"];
+  answer.erase(std::remove(answer.begin(), answer.end(), '"'), answer.end());
+
+  generate_answer(answer);
+}
+
+void generate_answer(std::string answer) {
+  std::string current_chars{};
+  bool flashed{};
+
+  for (int i = 0; i < 5; i++) {
+    for (char c = 'a'; c <= 'z'; ++c) {
+      system("clear");
+      if (!flashed) {
+        std::cout << COLOR_RED << "CRACKING WORD" << RESET_COLOR << std::endl;
+      } else {
+        std::cout << std::endl;
+      }
+      flashed = !flashed;
+      std::cout << COLOR_GREEN << current_chars << RESET_COLOR << std::flush;
+      std::cout << COLOR_RED << c << RESET_COLOR << std::flush;
+      std::this_thread::sleep_for(std::chrono::milliseconds(50));
+      if (c == answer[i]) {
+        system("clear");
+        current_chars += c;
+        break;
+      }
+    }
+  }
+  std::cout << COLOR_GREEN << "CRACKED\n" << RESET_COLOR;
+  std::cout << current_chars << "\n\n";
+}
