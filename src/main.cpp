@@ -71,6 +71,9 @@ void generate_answer(std::string answer) {
   int counter{};
   bool flashed{};
   int flash_speed{5};
+  std::string filled_proggress{"█"};
+  std::string empty_progress{"▒"};
+  int progress{0};
 
   for (int i = 0; i < 5; i++) {
     for (char c = 'a'; c <= 'z'; ++c) {
@@ -85,18 +88,34 @@ void generate_answer(std::string answer) {
         flashed = !flashed;
       }
 
-      std::cout << COLOR_GREEN << current_chars << RESET_COLOR << '\n';
+      if (progress == 0) {
+        std::cout << "▒▒▒▒▒▒▒▒▒▒ 0%" << std::endl;
+      } else {
+        for (int i = 0; i <= progress / 10; i++) {
+          std::cout << filled_proggress;
+        }
+        for (int i = 0; i <= 10 - (progress / 10); i++) {
+          std::cout << empty_progress;
+        }
+        std::cout << ' ' << progress << '%' << std::endl;
+      }
+      std::cout << '\n';
+
       std::cout << COLOR_GREEN << current_chars << RESET_COLOR << std::flush;
       std::cout << COLOR_RED << c << RESET_COLOR << std::flush;
+
       std::this_thread::sleep_for(std::chrono::milliseconds(75));
+
       if (c == answer[i]) {
         clear_terminal();
+        progress += 20;
         current_chars += c;
         break;
       }
     }
   }
   std::cout << COLOR_GREEN << "CRACKED\n" << RESET_COLOR;
+  std::cout << "██████████ 100%\n\n";
   std::cout << "WORD: " << current_chars << "\n\n";
   std::string tmp{};
   std::cout << "PRESS ENTER TO QUIT";
