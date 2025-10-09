@@ -18,6 +18,8 @@ struct tm datetime = *localtime(&timestamp);
 
 void generate_answer(std::string answer);
 void clear_terminal();
+void hide_cursor();
+void show_cursor();
 
 int main() {
   std::string year = std::to_string(1900 + datetime.tm_year);
@@ -63,6 +65,7 @@ int main() {
   std::string answer = data["solution"];
   answer.erase(std::remove(answer.begin(), answer.end(), '"'), answer.end());
 
+  hide_cursor();
   generate_answer(answer);
 }
 
@@ -70,7 +73,7 @@ void generate_answer(std::string answer) {
   std::string current_chars{};
   int counter{};
   bool flashed{};
-  int flash_speed{5};
+  int flash_speed{3};
   std::string filled_proggress{"█"};
   std::string empty_progress{"▒"};
   int progress{0};
@@ -79,9 +82,9 @@ void generate_answer(std::string answer) {
     for (char c = 'a'; c <= 'z'; ++c) {
       clear_terminal();
       if (!flashed) {
-        std::cout << COLOR_RED << "CRACKING WORD" << RESET_COLOR << std::endl;
+        std::cout << COLOR_RED << "CRACKING WORD\n" << RESET_COLOR;
       } else {
-        std::cout << std::endl;
+        std::cout << '\n';
       }
       counter++;
       if (counter % flash_speed == 0) {
@@ -103,20 +106,25 @@ void generate_answer(std::string answer) {
       std::this_thread::sleep_for(std::chrono::milliseconds(75));
 
       if (c == answer[i]) {
-        clear_terminal();
         progress += 20;
         current_chars += c;
         break;
       }
     }
   }
+  clear_terminal();
   std::cout << COLOR_GREEN << "CRACKED\n" << RESET_COLOR;
   std::cout << "██████████ 100%\n\n";
   std::cout << "WORD: " << current_chars << "\n\n";
   std::string tmp{};
+  show_cursor();
   std::cout << "PRESS ENTER TO QUIT";
   std::getline(std::cin, tmp);
 }
+
+void hide_cursor() { fputs("\e[?25l", stdout); }
+
+void show_cursor() { fputs("\e[?25h", stdout); }
 
 void clear_terminal() {
 #ifdef _WIN32
