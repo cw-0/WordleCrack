@@ -97,6 +97,7 @@ void generate_answer(std::string answer) {
   std::cout << "WORD: " << current_chars << "\n\n";
   std::string tmp{};
   std::cout << "PRESS ENTER TO QUIT";
+  std::cin.clear();
   std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
   std::getline(std::cin, tmp);
 }
