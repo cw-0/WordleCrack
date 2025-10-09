@@ -94,7 +94,10 @@ void generate_answer(std::string answer) {
     }
   }
   std::cout << COLOR_GREEN << "CRACKED\n" << RESET_COLOR;
-  std::cout << current_chars << "\n\n";
+  std::cout << "WORD: " << current_chars << "\n\n";
+  std::string tmp{};
+  std::cout << "PRESS ENTER TO QUIT";
+  std::getline(std::cin, tmp);
 }
 
 void clear_terminal() {
