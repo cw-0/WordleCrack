@@ -88,17 +88,13 @@ void generate_answer(std::string answer) {
         flashed = !flashed;
       }
 
-      if (progress == 0) {
-        std::cout << "▒▒▒▒▒▒▒▒▒▒ 0%" << std::endl;
-      } else {
-        for (int i = 0; i <= progress / 10; i++) {
-          std::cout << filled_proggress;
-        }
-        for (int i = 0; i <= 10 - (progress / 10); i++) {
-          std::cout << empty_progress;
-        }
-        std::cout << ' ' << progress << '%' << std::endl;
+      for (int i = 0; i < progress / 10; i++) {
+        std::cout << filled_proggress;
       }
+      for (int i = 0; i < 10 - (progress / 10); i++) {
+        std::cout << empty_progress;
+      }
+      std::cout << ' ' << progress << '%' << std::endl;
       std::cout << '\n';
 
       std::cout << COLOR_GREEN << current_chars << RESET_COLOR << std::flush;
