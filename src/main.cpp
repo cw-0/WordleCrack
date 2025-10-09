@@ -84,9 +84,8 @@ void generate_answer(std::string answer) {
       if (counter % flash_speed == 0) {
         flashed = !flashed;
       }
-      if (current_chars.size() != 0) {
-        std::cout << COLOR_GREEN << current_chars << RESET_COLOR << '\n';
-      }
+
+      std::cout << COLOR_GREEN << current_chars << RESET_COLOR << '\n';
       std::cout << COLOR_GREEN << current_chars << RESET_COLOR << std::flush;
       std::cout << COLOR_RED << c << RESET_COLOR << std::flush;
       std::this_thread::sleep_for(std::chrono::milliseconds(75));
