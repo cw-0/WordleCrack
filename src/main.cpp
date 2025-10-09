@@ -70,6 +70,7 @@ void generate_answer(std::string answer) {
   std::string current_chars{};
   int counter{};
   bool flashed{};
+  int flash_speed{5};
 
   for (int i = 0; i < 5; i++) {
     for (char c = 'a'; c <= 'z'; ++c) {
@@ -80,12 +81,15 @@ void generate_answer(std::string answer) {
         std::cout << std::endl;
       }
       counter++;
-      if (counter % 10 == 0) {
+      if (counter % flash_speed == 0) {
         flashed = !flashed;
+      }
+      if (current_chars.size() != 0) {
+        std::cout << COLOR_GREEN << current_chars << RESET_COLOR << '\n';
       }
       std::cout << COLOR_GREEN << current_chars << RESET_COLOR << std::flush;
       std::cout << COLOR_RED << c << RESET_COLOR << std::flush;
-      std::this_thread::sleep_for(std::chrono::milliseconds(50));
+      std::this_thread::sleep_for(std::chrono::milliseconds(75));
       if (c == answer[i]) {
         clear_terminal();
         current_chars += c;
@@ -97,8 +101,6 @@ void generate_answer(std::string answer) {
   std::cout << "WORD: " << current_chars << "\n\n";
   std::string tmp{};
   std::cout << "PRESS ENTER TO QUIT";
-  std::cin.clear();
-  std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
   std::getline(std::cin, tmp);
 }
 
